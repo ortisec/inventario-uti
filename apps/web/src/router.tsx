@@ -22,6 +22,34 @@ export const router = createBrowserRouter([
         },
       },
       {
+        path: 'equipos',
+        lazy: async () => {
+          const { EquiposPage } = await import('@/features/equipos/equipos-page')
+          return { Component: EquiposPage }
+        },
+      },
+      {
+        path: 'equipos/nuevo',
+        lazy: async () => {
+          const { EquipoFormPage } = await import('@/features/equipos/equipo-form-page')
+          return { Component: EquipoFormPage }
+        },
+      },
+      {
+        path: 'equipos/:id',
+        lazy: async () => {
+          const { EquipoDetailPage } = await import('@/features/equipos/equipo-detail-page')
+          return { Component: EquipoDetailPage }
+        },
+      },
+      {
+        path: 'equipos/:id/editar',
+        lazy: async () => {
+          const { EquipoFormPage } = await import('@/features/equipos/equipo-form-page')
+          return { Component: EquipoFormPage }
+        },
+      },
+      {
         path: 'areas',
         lazy: async () => {
           const { AreasPage } = await import('@/features/areas/areas-page')

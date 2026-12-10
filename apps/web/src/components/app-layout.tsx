@@ -16,6 +16,7 @@ import { cn } from '@/lib/utils'
 
 const NAVEGACION = [
   { a: '/', etiqueta: 'Panel', icono: LayoutDashboard, exacto: true },
+  { a: '/equipos', etiqueta: 'Inventario', icono: Boxes },
   { a: '/areas', etiqueta: 'Áreas', icono: Building2 },
 ] as const
 

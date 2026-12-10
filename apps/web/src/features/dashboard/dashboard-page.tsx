@@ -117,12 +117,20 @@ export function DashboardPage() {
         titulo="Panel de control"
         descripcion="Resumen del equipamiento tecnológico registrado en la municipalidad."
         acciones={
-          <Button asChild variant="outline">
-            <Link to="/areas">
-              <Building2 />
-              Gestionar áreas
-            </Link>
-          </Button>
+          <>
+            <Button asChild variant="outline">
+              <Link to="/areas">
+                <Building2 />
+                Gestionar áreas
+              </Link>
+            </Button>
+            <Button asChild>
+              <Link to="/equipos/nuevo">
+                <Package />
+                Nuevo equipo
+              </Link>
+            </Button>
+          </>
         }
       />
 
@@ -384,15 +392,15 @@ export function DashboardPage() {
                 {recientes.data.map((equipo) => (
                   <li key={equipo.id} className="flex items-start gap-3 py-2.5">
                     <EstadoBadge estado={equipo.estado} />
-                    <div className="min-w-0 flex-1">
-                      <p className="truncate text-sm font-medium">
+                    <Link to={`/equipos/${equipo.id}`} className="min-w-0 flex-1 group">
+                      <p className="truncate text-sm font-medium group-hover:text-primary group-hover:underline">
                         {equipo.codigo_patrimonial ?? 'Sin código'} · {equipo.tipo_nombre}
                       </p>
                       <p className="truncate text-xs text-muted-foreground">
                         {[equipo.marca, equipo.modelo].filter(Boolean).join(' ') || 'Sin marca'} ·{' '}
                         {equipo.area_nombre ?? 'Sin área'}
                       </p>
-                    </div>
+                    </Link>
                     <span className="shrink-0 text-[11px] text-muted-foreground">
                       {formatearFechaHora(equipo.updated_at)}
                     </span>
