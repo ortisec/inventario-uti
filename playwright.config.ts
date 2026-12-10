@@ -19,8 +19,8 @@ export default defineConfig({
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
     env: {
-      VITE_SUPABASE_URL: 'https://demo.inventario-uti.test',
-      VITE_SUPABASE_ANON_KEY: 'anon-key-de-prueba',
+      VITE_SUPABASE_URL: process.env.VITE_SUPABASE_URL ?? 'https://demo.inventario-uti.test',
+      VITE_SUPABASE_ANON_KEY: process.env.VITE_SUPABASE_ANON_KEY ?? 'anon-key-de-prueba',
     },
   },
 })
