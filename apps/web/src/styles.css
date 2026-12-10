@@ -1,0 +1,65 @@
+@import 'tailwindcss';
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-sans:
+    ui-sans-serif, system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans',
+    sans-serif;
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --background: oklch(0.985 0.003 220);
+  --foreground: oklch(0.24 0.02 240);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.24 0.02 240);
+  --primary: oklch(0.46 0.08 187);
+  --primary-foreground: oklch(0.99 0.005 190);
+  --secondary: oklch(0.955 0.008 220);
+  --secondary-foreground: oklch(0.3 0.03 230);
+  --muted: oklch(0.96 0.006 230);
+  --muted-foreground: oklch(0.52 0.02 240);
+  --accent: oklch(0.94 0.025 190);
+  --accent-foreground: oklch(0.32 0.05 195);
+  --destructive: oklch(0.56 0.19 27);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(0.9 0.008 230);
+  --input: oklch(0.88 0.01 230);
+  --ring: oklch(0.46 0.08 187);
+  --radius: 0.625rem;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: oklch(0.46 0.08 187 / 0.18);
+  }
+}
