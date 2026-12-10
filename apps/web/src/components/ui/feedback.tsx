@@ -6,7 +6,7 @@ export function Spinner({ className }: { className?: string }) {
 }
 
 export function Skeleton({ className }: { className?: string }) {
-  return <div className={cn('animate-pulse rounded-md bg-muted', className)} />
+  return <span className={cn('block animate-pulse rounded-md bg-muted', className)} />
 }
 
 export function PantallaCarga({ mensaje = 'Cargando…' }: { mensaje?: string }) {
