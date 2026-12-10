@@ -8,6 +8,7 @@ import {
   LogOut,
   Menu,
   QrCode,
+  Settings,
   Upload,
   X,
 } from 'lucide-react'
@@ -24,7 +25,10 @@ const NAVEGACION = [
   { a: '/etiquetas', etiqueta: 'Etiquetas QR', icono: QrCode },
 ] as const
 
-const NAVEGACION_SECUNDARIA = [{ a: '/ayuda', etiqueta: 'Ayuda', icono: HelpCircle }] as const
+const NAVEGACION_SECUNDARIA = [
+  { a: '/configuracion', etiqueta: 'Configuración', icono: Settings },
+  { a: '/ayuda', etiqueta: 'Ayuda', icono: HelpCircle },
+] as const
 
 function EnlaceNavegacion({
   a,
