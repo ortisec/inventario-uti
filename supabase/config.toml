@@ -19,9 +19,12 @@ port = 54323
 enabled = true
 site_url = "http://localhost:5173"
 additional_redirect_urls = ["http://localhost:5173"]
+# Bloquea el registro público; el proveedor de email sigue habilitado para iniciar sesión.
+enable_signup = false
 
 [auth.email]
-enable_signup = false
+# El proveedor de email queda habilitado (por defecto); el registro público se
+# bloquea con auth.enable_signup = false.
 double_confirm_changes = true
 enable_confirmations = false
 
