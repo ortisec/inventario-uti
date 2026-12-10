@@ -123,7 +123,39 @@ Vercel solo despliega si el build pasa, pero el CI detecta problemas de tipos y 
 | Supabase | Pro (recomendado)       | ~US$ 25/mes     |
 | Dominio  | Opcional                | según proveedor |
 
-## 10. Solución de problemas
+## 11. Pruebas locales con Supabase
+
+Con Docker activo y el CLI instalado:
+
+```bash
+supabase start -x studio,imgproxy,edge-runtime,logflare,vector,supavisor,realtime,storage-api
+supabase db reset   # aplica migraciones y seed
+```
+
+Crea el usuario de prueba con la API de administración (las claves salen de `supabase status`):
+
+```bash
+curl -X POST http://127.0.0.1:54321/auth/v1/admin/users \
+  -H "apikey: <SERVICE_ROLE_KEY>" \
+  -H "Authorization: Bearer <SERVICE_ROLE_KEY>" \
+  -H "Content-Type: application/json" \
+  -d '{"email":"admin@uti.local","password":"Inventario2026!","email_confirm":true}'
+```
+
+Luego ejecuta la suite completa (sin `E2E_REAL` las pruebas de integración se omiten):
+
+```bash
+# Windows PowerShell
+$env:E2E_REAL="1"
+$env:VITE_SUPABASE_URL="http://127.0.0.1:54321"
+$env:VITE_SUPABASE_ANON_KEY="<ANON_KEY>"
+pnpm test:e2e
+```
+
+La prueba cubre login, alta de área, alta de computadora con código automático, componente
+asociado, panel de indicadores, búsqueda y una importación real de Excel.
+
+## 12. Solución de problemas
 
 | Síntoma             | Causa probable                            | Solución                                   |
 | ------------------- | ----------------------------------------- | ------------------------------------------ |
