@@ -6,28 +6,19 @@ import {
   PAGE_SIZES,
 } from './constants'
 
+/**
+ * Los esquemas se usan directamente en react-hook-form, por eso los campos
+ * numéricos son `number` (el formulario convierte con `valueAsNumber`) y los
+ * textos vacíos se normalizan a `null` con transformaciones que no cambian el
+ * tipo de entrada.
+ */
 const textoOpcional = (max: number) =>
   z
     .string()
     .trim()
     .max(max, `Máximo ${max} caracteres`)
-    .optional()
-    .transform((valor) => (valor ? valor : null))
-
-const numeroOpcional = (max: number) =>
-  z.preprocess(
-    (valor) => (valor === '' || valor === null || valor === undefined ? null : valor),
-    z.coerce
-      .number({ error: 'Debe ser un número' })
-      .min(0, 'No puede ser negativo')
-      .max(max, `Valor máximo ${max}`)
-      .nullable(),
-  )
-
-const enteroOpcional = z.preprocess(
-  (valor) => (valor === '' || valor === null || valor === undefined ? null : valor),
-  z.coerce.number().int().positive().nullable(),
-)
+    .nullable()
+    .transform((valor) => (valor && valor.trim() !== '' ? valor.trim() : null))
 
 const fechaIso = (mensaje: string) =>
   z
@@ -35,7 +26,6 @@ const fechaIso = (mensaje: string) =>
     .trim()
     .regex(/^\d{4}-\d{2}-\d{2}$/, mensaje)
     .nullable()
-    .optional()
     .transform((valor) => (valor ? valor : null))
 
 export const areaSchema = z.object({
@@ -56,7 +46,7 @@ export const tipoEquipoSchema = z.object({
   nombre: z.string().trim().min(2, 'Mínimo 2 caracteres').max(80, 'Máximo 80 caracteres'),
   es_componente: z.boolean().default(false),
   es_computadora: z.boolean().default(false),
-  orden: z.coerce.number().int().min(0).max(999).default(0),
+  orden: z.number({ error: 'Ingresa un número' }).int().min(0).max(999).default(0),
   activo: z.boolean().default(true),
 })
 
@@ -66,24 +56,25 @@ export type TipoEquipoPayload = z.output<typeof tipoEquipoSchema>
 export const equipoSchema = z
   .object({
     codigo_patrimonial: textoOpcional(40),
-    tipo_id: z.preprocess(
-      (valor) => (valor === '' || valor === null || valor === undefined ? undefined : valor),
-      z.coerce
-        .number({ error: 'Selecciona un tipo de equipo' })
-        .int()
-        .positive('Selecciona un tipo de equipo'),
-    ),
+    tipo_id: z
+      .number({ error: 'Selecciona un tipo de equipo' })
+      .int()
+      .positive('Selecciona un tipo de equipo'),
     marca: textoOpcional(80),
     modelo: textoOpcional(80),
     serie: textoOpcional(80),
-    area_id: enteroOpcional,
-    equipo_padre_id: enteroOpcional,
+    area_id: z.number().int().positive().nullable(),
+    equipo_padre_id: z.number().int().positive().nullable(),
     estado: z.enum(ESTADOS_EQUIPO, { error: 'Selecciona un estado' }).default('operativo'),
     condicion: z.enum(CONDICIONES_EQUIPO, { error: 'Selecciona una condición' }).default('bueno'),
     usuario_asignado: textoOpcional(120),
     fecha_adquisicion: fechaIso('Usa el formato AAAA-MM-DD'),
     proveedor: textoOpcional(120),
-    costo: numeroOpcional(99_999_999),
+    costo: z
+      .number({ error: 'Ingresa un monto válido' })
+      .min(0, 'No puede ser negativo')
+      .max(99_999_999, 'Monto demasiado alto')
+      .nullable(),
     garantia_hasta: fechaIso('Usa el formato AAAA-MM-DD'),
     observaciones: textoOpcional(1000),
     activo: z.boolean().default(true),
@@ -119,7 +110,12 @@ export const configuracionSchema = z.object({
     .min(2, 'Mínimo 2 caracteres')
     .max(12, 'Máximo 12 caracteres')
     .regex(/^[A-Za-z0-9-]+$/, 'Solo letras, números y guiones'),
-  logo_url: z.string().trim().url('Debe ser una URL válida').nullable().optional(),
+  logo_url: z
+    .string()
+    .trim()
+    .url('Debe ser una URL válida')
+    .nullable()
+    .or(z.literal('')),
 })
 
 export type ConfiguracionInput = z.input<typeof configuracionSchema>
@@ -136,7 +132,10 @@ export const filtrosEquipoSchema = z.object({
   pageSize: z.coerce
     .number()
     .int()
-    .refine((valor) => (PAGE_SIZES as readonly number[]).includes(valor), 'Tamaño de página inválido')
+    .refine(
+      (valor) => (PAGE_SIZES as readonly number[]).includes(valor),
+      'Tamaño de página inválido',
+    )
     .default(25),
 })
 
@@ -163,8 +162,7 @@ export function normalizarFechaExcel(valor: unknown): string | null {
     return fecha.toISOString().slice(0, 10)
   }
   const texto = String(valor).trim()
-  const iso = /^(\d{4})-(\d{2})-(\d{2})$/.exec(texto)
-  if (iso) return texto
+  if (/^\d{4}-\d{2}-\d{2}$/.test(texto)) return texto
   const local = /^(\d{1,2})[/-](\d{1,2})[/-](\d{4})$/.exec(texto)
   if (local) {
     const [, dia, mes, anio] = local
