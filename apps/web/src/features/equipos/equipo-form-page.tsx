@@ -144,8 +144,7 @@ export function EquipoFormPage() {
   }, [padreSeleccionado, setValue])
 
   const generarCodigo = useMutation({
-    mutationFn: () =>
-      siguienteCodigoPatrimonial(configuracion?.prefijo_codigo ?? 'MD-PN'),
+    mutationFn: () => siguienteCodigoPatrimonial(configuracion?.prefijo_codigo ?? 'MD-PN'),
     onSuccess: (codigo) => {
       setValue('codigo_patrimonial', codigo, { shouldValidate: true })
       toast.success(`Código generado: ${codigo}`)
@@ -204,17 +203,16 @@ export function EquipoFormPage() {
             ? 'Actualiza los datos del equipo. Los cambios se reflejan en el inventario y los indicadores.'
             : 'Completa la información del bien tecnológico. Solo el tipo es obligatorio.'
         }
-        acciones={
-          equipo?.es_componente ? <Badge variant="secondary">Componente</Badge> : null
-        }
+        acciones={equipo?.es_componente ? <Badge variant="secondary">Componente</Badge> : null}
       />
 
       {padreSeleccionado ? (
         <div className="mb-4 rounded-lg border border-primary/20 bg-primary/5 px-4 py-3 text-sm">
           Este equipo se registrará como componente de{' '}
-          <span className="font-medium">{padreSeleccionado.codigo_patrimonial ?? `#${padreSeleccionado.id}`}</span>{' '}
-          ({padreSeleccionado.tipo_nombre}). El área se hereda automáticamente del equipo
-          principal.
+          <span className="font-medium">
+            {padreSeleccionado.codigo_patrimonial ?? `#${padreSeleccionado.id}`}
+          </span>{' '}
+          ({padreSeleccionado.tipo_nombre}). El área se hereda automáticamente del equipo principal.
         </div>
       ) : null}
 
@@ -479,7 +477,9 @@ export function EquipoFormPage() {
                     placeholder="0.00"
                     value={field.value ?? ''}
                     onChange={(evento) =>
-                      field.onChange(evento.target.value === '' ? null : Number(evento.target.value))
+                      field.onChange(
+                        evento.target.value === '' ? null : Number(evento.target.value),
+                      )
                     }
                     onBlur={field.onBlur}
                     ref={field.ref}

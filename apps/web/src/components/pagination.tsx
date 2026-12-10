@@ -9,12 +9,7 @@ interface PaginationProps {
   onCambiarPagina: (pagina: number) => void
 }
 
-export function Pagination({
-  pagina,
-  tamanoPagina,
-  total,
-  onCambiarPagina,
-}: PaginationProps) {
+export function Pagination({ pagina, tamanoPagina, total, onCambiarPagina }: PaginationProps) {
   const totalPaginas = Math.max(1, Math.ceil(total / tamanoPagina))
   const desde = total === 0 ? 0 : (pagina - 1) * tamanoPagina + 1
   const hasta = Math.min(pagina * tamanoPagina, total)

@@ -1,9 +1,4 @@
-import type {
-  EquipoInventario,
-  ResumenEstado,
-  ResumenGeneral,
-  ResumenTipo,
-} from '@uti/shared'
+import type { EquipoInventario, ResumenEstado, ResumenGeneral, ResumenTipo } from '@uti/shared'
 import { supabase } from '@/lib/supabase'
 
 export async function obtenerResumenGeneral(): Promise<ResumenGeneral> {
@@ -36,9 +31,7 @@ export async function listarResumenEstados(): Promise<ResumenEstado[]> {
 export async function listarEquiposRecientes(limite = 6): Promise<EquipoInventario[]> {
   const { data, error } = await supabase
     .from('v_inventario')
-    .select(
-      'id, codigo_patrimonial, tipo_nombre, marca, modelo, area_nombre, estado, updated_at',
-    )
+    .select('id, codigo_patrimonial, tipo_nombre, marca, modelo, area_nombre, estado, updated_at')
     .eq('activo', true)
     .order('updated_at', { ascending: false })
     .limit(limite)

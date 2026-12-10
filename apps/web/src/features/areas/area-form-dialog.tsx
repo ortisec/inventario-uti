@@ -76,11 +76,13 @@ export function AreaFormDialog({ abierto, onCambiar, area }: AreaFormDialogProps
           </DialogDescription>
         </DialogHeader>
 
-        <form
-          className="space-y-4"
-          onSubmit={handleSubmit((payload) => mutacion.mutate(payload))}
-        >
-          <FormField label="Nombre del área" htmlFor="area-nombre" requerido error={errors.nombre?.message}>
+        <form className="space-y-4" onSubmit={handleSubmit((payload) => mutacion.mutate(payload))}>
+          <FormField
+            label="Nombre del área"
+            htmlFor="area-nombre"
+            requerido
+            error={errors.nombre?.message}
+          >
             <Input
               id="area-nombre"
               autoFocus
@@ -91,11 +93,27 @@ export function AreaFormDialog({ abierto, onCambiar, area }: AreaFormDialogProps
           </FormField>
 
           <div className="grid gap-4 sm:grid-cols-2">
-            <FormField label="Piso o ubicación" htmlFor="area-piso" error={errors.piso_ubicacion?.message}>
-              <Input id="area-piso" placeholder="Ej. Segundo piso" {...register('piso_ubicacion')} />
+            <FormField
+              label="Piso o ubicación"
+              htmlFor="area-piso"
+              error={errors.piso_ubicacion?.message}
+            >
+              <Input
+                id="area-piso"
+                placeholder="Ej. Segundo piso"
+                {...register('piso_ubicacion')}
+              />
             </FormField>
-            <FormField label="Responsable" htmlFor="area-responsable" error={errors.responsable?.message}>
-              <Input id="area-responsable" placeholder="Ej. Juan Pérez" {...register('responsable')} />
+            <FormField
+              label="Responsable"
+              htmlFor="area-responsable"
+              error={errors.responsable?.message}
+            >
+              <Input
+                id="area-responsable"
+                placeholder="Ej. Juan Pérez"
+                {...register('responsable')}
+              />
             </FormField>
           </div>
 

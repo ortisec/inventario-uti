@@ -42,10 +42,7 @@ export async function crearArea(payload: AreaPayload): Promise<Area> {
   return data as Area
 }
 
-export async function actualizarArea(
-  id: number,
-  payload: Partial<AreaPayload>,
-): Promise<Area> {
+export async function actualizarArea(id: number, payload: Partial<AreaPayload>): Promise<Area> {
   const { data, error } = await supabase
     .from('areas')
     .update(payload)

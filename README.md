@@ -31,9 +31,9 @@ pnpm dev
 
 Variables de entorno del frontend:
 
-| Variable | Descripción |
-|----------|-------------|
-| `VITE_SUPABASE_URL` | URL del proyecto Supabase |
+| Variable                 | Descripción                                           |
+| ------------------------ | ----------------------------------------------------- |
+| `VITE_SUPABASE_URL`      | URL del proyecto Supabase                             |
 | `VITE_SUPABASE_ANON_KEY` | Clave anónima pública (la seguridad real está en RLS) |
 
 ## Base de datos
@@ -54,18 +54,18 @@ Después del primer despliegue:
 
 ## Scripts
 
-| Comando | Descripción |
-|---------|-------------|
-| `pnpm dev` | Servidor de desarrollo |
-| `pnpm build` | Build de producción |
-| `pnpm typecheck` | Verificación de tipos en todos los paquetes |
-| `pnpm lint` | ESLint |
-| `pnpm format` | Prettier |
-| `pnpm test:e2e` | Pruebas de humo con Playwright (requiere navegadores instalados) |
+| Comando          | Descripción                                                      |
+| ---------------- | ---------------------------------------------------------------- |
+| `pnpm dev`       | Servidor de desarrollo                                           |
+| `pnpm build`     | Build de producción                                              |
+| `pnpm typecheck` | Verificación de tipos en todos los paquetes                      |
+| `pnpm lint`      | ESLint                                                           |
+| `pnpm format`    | Prettier                                                         |
+| `pnpm test:e2e`  | Pruebas de humo con Playwright (requiere navegadores instalados) |
 
 ## Despliegue en Vercel
 
-- Importa el repositorio **sin** configurar *Root Directory*: `vercel.json` define el build
+- Importa el repositorio **sin** configurar _Root Directory_: `vercel.json` define el build
   (`pnpm --filter @uti/web build`) y la carpeta de salida (`apps/web/dist`).
 - Variables de entorno en Production y Preview:
   `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY`.

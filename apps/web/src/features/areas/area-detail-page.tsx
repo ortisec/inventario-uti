@@ -83,7 +83,9 @@ export function AreaDetailPage() {
 
       <PageHeader
         titulo={area.nombre}
-        descripcion={[area.piso_ubicacion, area.responsable].filter(Boolean).join(' · ') || undefined}
+        descripcion={
+          [area.piso_ubicacion, area.responsable].filter(Boolean).join(' · ') || undefined
+        }
         acciones={
           <>
             <Badge variant={area.activo ? 'success' : 'secondary'}>
@@ -108,9 +110,7 @@ export function AreaDetailPage() {
             <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
               {item.etiqueta}
             </p>
-            <p className="mt-1 text-xl font-semibold tabular-nums">
-              {formatearNumero(item.valor)}
-            </p>
+            <p className="mt-1 text-xl font-semibold tabular-nums">{formatearNumero(item.valor)}</p>
           </div>
         ))}
       </div>
@@ -171,11 +171,7 @@ export function AreaDetailPage() {
         )}
       </div>
 
-      <AreaFormDialog
-        abierto={editarAbierto}
-        onCambiar={setEditarAbierto}
-        area={area}
-      />
+      <AreaFormDialog abierto={editarAbierto} onCambiar={setEditarAbierto} area={area} />
     </div>
   )
 }

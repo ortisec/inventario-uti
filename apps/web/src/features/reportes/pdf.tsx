@@ -1,11 +1,7 @@
 import { pdf } from '@react-pdf/renderer'
 import { formatearFecha, type EquipoInventario } from '@uti/shared'
 import { descargarBlob, sufijoFecha } from '@/lib/descargas'
-import {
-  DocumentoEtiquetas,
-  DocumentoInventario,
-  type EtiquetaEquipo,
-} from './pdf-documentos'
+import { DocumentoEtiquetas, DocumentoInventario, type EtiquetaEquipo } from './pdf-documentos'
 
 export async function generarPdfInventario(
   filas: EquipoInventario[],

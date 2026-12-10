@@ -11,12 +11,7 @@ import {
   Wrench,
 } from 'lucide-react'
 import { Link } from 'react-router'
-import {
-  ESTADO_LABELS,
-  formatearFechaHora,
-  formatearNumero,
-  type EstadoEquipo,
-} from '@uti/shared'
+import { ESTADO_LABELS, formatearFechaHora, formatearNumero, type EstadoEquipo } from '@uti/shared'
 import { EmptyState } from '@/components/empty-state'
 import { ErrorState } from '@/components/error-state'
 import { PageHeader } from '@/components/page-header'
@@ -360,7 +355,10 @@ export function DashboardPage() {
             ) : (
               <ul className="space-y-2.5">
                 {tipos.data.slice(0, 7).map((tipo) => (
-                  <li key={tipo.tipo_id} className="flex items-center justify-between gap-3 text-sm">
+                  <li
+                    key={tipo.tipo_id}
+                    className="flex items-center justify-between gap-3 text-sm"
+                  >
                     <span className="truncate">{tipo.tipo_nombre}</span>
                     <span className="tabular-nums text-muted-foreground">
                       {formatearNumero(tipo.total)}

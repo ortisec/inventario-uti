@@ -31,7 +31,13 @@ export function AreasPage() {
   const [areaEnEdicion, setAreaEnEdicion] = useState<AreaResumen | null>(null)
   const [areaACambiar, setAreaACambiar] = useState<AreaResumen | null>(null)
 
-  const { data: areas, isLoading, isError, error, refetch } = useQuery({
+  const {
+    data: areas,
+    isLoading,
+    isError,
+    error,
+    refetch,
+  } = useQuery({
     queryKey: ['areas'],
     queryFn: listarAreas,
   })

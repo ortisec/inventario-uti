@@ -38,14 +38,14 @@ La respuesta debe ser `[]` o un error de permisos, nunca registros.
 
 ## 3. Desplegar en Vercel
 
-1. Importa el repositorio en Vercel. No configures *Root Directory*: `vercel.json` ya define
+1. Importa el repositorio en Vercel. No configures _Root Directory_: `vercel.json` ya define
    el build (`pnpm --filter @uti/web build`) y la salida (`apps/web/dist`).
 2. Agrega las variables de entorno en **Production** y **Preview**:
 
-   | Variable | Valor |
-   |----------|-------|
-   | `VITE_SUPABASE_URL` | URL del proyecto Supabase |
-   | `VITE_SUPABASE_ANON_KEY` | Clave anónima pública |
+   | Variable                 | Valor                     |
+   | ------------------------ | ------------------------- |
+   | `VITE_SUPABASE_URL`      | URL del proyecto Supabase |
+   | `VITE_SUPABASE_ANON_KEY` | Clave anónima pública     |
 
 3. Despliega. Cada rama genera una previsualización; `dev` es la rama de integración.
 4. (Opcional) Configura el dominio institucional en **Settings > Domains**.
@@ -116,19 +116,19 @@ Vercel solo despliega si el build pasa, pero el CI detecta problemas de tipos y 
 
 ## 9. Costos estimados
 
-| Servicio | Plan | Costo |
-|----------|------|-------|
-| Vercel | Hobby | US$ 0 |
-| Supabase | Free (con limitaciones) | US$ 0 |
-| Supabase | Pro (recomendado) | ~US$ 25/mes |
-| Dominio | Opcional | según proveedor |
+| Servicio | Plan                    | Costo           |
+| -------- | ----------------------- | --------------- |
+| Vercel   | Hobby                   | US$ 0           |
+| Supabase | Free (con limitaciones) | US$ 0           |
+| Supabase | Pro (recomendado)       | ~US$ 25/mes     |
+| Dominio  | Opcional                | según proveedor |
 
 ## 10. Solución de problemas
 
-| Síntoma | Causa probable | Solución |
-|---------|----------------|----------|
-| Pantalla en blanco | Faltan variables `VITE_SUPABASE_*` | Configúralas en Vercel y redeploy |
-| No aparecen datos | RLS o sesión vencida | Inicia sesión nuevamente; revisa políticas |
-| Error al importar | Tipo o área inexistente, fechas inválidas | Corrige las filas indicadas |
-| PDF sin tildes | Navegador desactualizado | Usa Chrome/Edge/Firefox actuales |
-| QR no abre la ficha | Sesión no iniciada en el celular | Inicia sesión y vuelve a escanear |
+| Síntoma             | Causa probable                            | Solución                                   |
+| ------------------- | ----------------------------------------- | ------------------------------------------ |
+| Pantalla en blanco  | Faltan variables `VITE_SUPABASE_*`        | Configúralas en Vercel y redeploy          |
+| No aparecen datos   | RLS o sesión vencida                      | Inicia sesión nuevamente; revisa políticas |
+| Error al importar   | Tipo o área inexistente, fechas inválidas | Corrige las filas indicadas                |
+| PDF sin tildes      | Navegador desactualizado                  | Usa Chrome/Edge/Firefox actuales           |
+| QR no abre la ficha | Sesión no iniciada en el celular          | Inicia sesión y vuelve a escanear          |

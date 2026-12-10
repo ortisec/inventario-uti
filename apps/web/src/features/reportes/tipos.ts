@@ -21,4 +21,3 @@ export interface FilaImportacion {
   esActualizacion: boolean
   errores: string[]
 }
-

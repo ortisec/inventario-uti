@@ -299,12 +299,8 @@ export async function leerEquiposDesdeExcel(
     )
   }
 
-  const mapaTipos = new Map(
-    tipos.map((tipo) => [normalizarEncabezado(tipo.nombre), tipo] as const),
-  )
-  const mapaAreas = new Map(
-    areas.map((area) => [normalizarEncabezado(area.nombre), area] as const),
-  )
+  const mapaTipos = new Map(tipos.map((tipo) => [normalizarEncabezado(tipo.nombre), tipo] as const))
+  const mapaAreas = new Map(areas.map((area) => [normalizarEncabezado(area.nombre), area] as const))
 
   const colCodigo = columna('codigo')
   const colMarca = columna('marca')
@@ -361,7 +357,12 @@ export async function leerEquiposDesdeExcel(
 
     const garantiaCruda = colGarantia ? hoja.getRow(numeroFila).getCell(colGarantia).value : null
     const garantiaHasta = normalizarFechaExcel(garantiaCruda)
-    if (garantiaCruda !== null && garantiaCruda !== undefined && garantiaCruda !== '' && !garantiaHasta) {
+    if (
+      garantiaCruda !== null &&
+      garantiaCruda !== undefined &&
+      garantiaCruda !== '' &&
+      !garantiaHasta
+    ) {
       errores.push('Fecha de garantía inválida (usa AAAA-MM-DD)')
     }
     if (fechaAdquisicion && garantiaHasta && garantiaHasta < fechaAdquisicion) {

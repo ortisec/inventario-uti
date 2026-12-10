@@ -145,7 +145,11 @@ export function ConfiguracionPage() {
                 error={errors.entidad_siglas?.message}
                 hint="Se usan en reportes y etiquetas."
               >
-                <Input id="entidad-siglas" placeholder="MD Pueblo Nuevo" {...register('entidad_siglas')} />
+                <Input
+                  id="entidad-siglas"
+                  placeholder="MD Pueblo Nuevo"
+                  {...register('entidad_siglas')}
+                />
               </FormField>
 
               <FormField
@@ -269,11 +273,7 @@ export function ConfiguracionPage() {
         registro público está deshabilitado.
       </p>
 
-      <TipoFormDialog
-        abierto={dialogoAbierto}
-        onCambiar={setDialogoAbierto}
-        tipo={tipoEnEdicion}
-      />
+      <TipoFormDialog abierto={dialogoAbierto} onCambiar={setDialogoAbierto} tipo={tipoEnEdicion} />
     </div>
   )
 }

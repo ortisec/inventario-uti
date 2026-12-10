@@ -42,10 +42,7 @@ export async function listarEquipos(
 ): Promise<{ filas: EquipoInventario[]; total: number }> {
   const desde = (filtros.page - 1) * filtros.pageSize
 
-  let consulta = supabase
-    .from('v_inventario')
-    .select('*', { count: 'exact' })
-    .eq('activo', true)
+  let consulta = supabase.from('v_inventario').select('*', { count: 'exact' }).eq('activo', true)
 
   if (filtros.q) {
     consulta = consulta.ilike('search_texto', `%${filtros.q.toLowerCase()}%`)
@@ -82,11 +79,7 @@ export async function listarEquipos(
 }
 
 export async function obtenerEquipo(id: number): Promise<EquipoInventario | null> {
-  const { data, error } = await supabase
-    .from('v_inventario')
-    .select('*')
-    .eq('id', id)
-    .maybeSingle()
+  const { data, error } = await supabase.from('v_inventario').select('*').eq('id', id).maybeSingle()
 
   if (error) throw error
   return (data as EquipoInventario | null) ?? null
@@ -128,9 +121,7 @@ export async function listarAreasActivas(): Promise<Pick<Area, 'id' | 'nombre'>[
 }
 
 /** Equipos que pueden recibir componentes (principales y activos). */
-export async function listarEquiposPadre(
-  excluirId?: number | null,
-): Promise<EquipoPadreOpcion[]> {
+export async function listarEquiposPadre(excluirId?: number | null): Promise<EquipoPadreOpcion[]> {
   let consulta = supabase
     .from('v_inventario')
     .select(COLUMNAS_PADRE)

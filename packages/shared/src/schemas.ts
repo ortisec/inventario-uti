@@ -1,10 +1,5 @@
 import { z } from 'zod'
-import {
-  CONDICIONES_EQUIPO,
-  ESTADOS_EQUIPO,
-  MAX_FILE_SIZE_BYTES,
-  PAGE_SIZES,
-} from './constants'
+import { CONDICIONES_EQUIPO, ESTADOS_EQUIPO, MAX_FILE_SIZE_BYTES, PAGE_SIZES } from './constants'
 
 /**
  * Los esquemas se usan directamente en react-hook-form, por eso los campos

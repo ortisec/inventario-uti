@@ -47,12 +47,7 @@ import {
 } from '@/components/ui/table'
 import { mensajeError } from '@/lib/utils'
 import { useDebouncedValue } from '@/lib/use-debounced-value'
-import {
-  actualizarEquipo,
-  listarComponentes,
-  listarComponentesSueltos,
-  obtenerEquipo,
-} from './api'
+import { actualizarEquipo, listarComponentes, listarComponentesSueltos, obtenerEquipo } from './api'
 
 function Dato({ etiqueta, valor }: { etiqueta: string; valor: ReactNode }) {
   return (
@@ -273,9 +268,7 @@ export function EquipoDetailPage() {
 
       <PageHeader
         titulo={equipo.codigo_patrimonial ?? `Equipo #${equipo.id}`}
-        descripcion={[equipo.tipo_nombre, equipo.marca, equipo.modelo]
-          .filter(Boolean)
-          .join(' · ')}
+        descripcion={[equipo.tipo_nombre, equipo.marca, equipo.modelo].filter(Boolean).join(' · ')}
         acciones={
           <>
             <Button asChild variant="outline">
@@ -320,18 +313,15 @@ export function EquipoDetailPage() {
               <Dato etiqueta="Serie" valor={equipo.serie ?? '—'} />
               <Dato etiqueta="Área" valor={equipo.area_nombre ?? 'Sin área / almacén'} />
               <Dato etiqueta="Usuario asignado" valor={equipo.usuario_asignado ?? '—'} />
+              <Dato etiqueta="Estado" valor={ESTADO_LABELS[equipo.estado]} />
               <Dato
-                etiqueta="Estado"
-                valor={ESTADO_LABELS[equipo.estado]}
+                etiqueta="Fecha de adquisición"
+                valor={formatearFecha(equipo.fecha_adquisicion)}
               />
-              <Dato etiqueta="Fecha de adquisición" valor={formatearFecha(equipo.fecha_adquisicion)} />
               <Dato etiqueta="Garantía hasta" valor={formatearFecha(equipo.garantia_hasta)} />
               <Dato etiqueta="Proveedor" valor={equipo.proveedor ?? '—'} />
               <Dato etiqueta="Costo" valor={formatearMoneda(equipo.costo)} />
-              <Dato
-                etiqueta="Observaciones"
-                valor={equipo.observaciones ?? '—'}
-              />
+              <Dato etiqueta="Observaciones" valor={equipo.observaciones ?? '—'} />
             </dl>
           </CardContent>
         </Card>

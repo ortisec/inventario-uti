@@ -151,8 +151,8 @@ export function LoginPage() {
             Todo el equipamiento tecnológico de la municipalidad, en un solo lugar.
           </h1>
           <p className="text-sm leading-relaxed text-primary-foreground/80">
-            Registra áreas, computadoras y componentes; consulta indicadores y genera reportes
-            sin depender de hojas de cálculo dispersas.
+            Registra áreas, computadoras y componentes; consulta indicadores y genera reportes sin
+            depender de hojas de cálculo dispersas.
           </p>
           <ul className="space-y-2 pt-2 text-sm text-primary-foreground/85">
             <li>· Inventario por área y responsable</li>
@@ -207,11 +207,7 @@ export function LoginPage() {
               />
             </FormField>
 
-            <FormField
-              label="Contraseña"
-              htmlFor="password"
-              error={errors.password?.message}
-            >
+            <FormField label="Contraseña" htmlFor="password" error={errors.password?.message}>
               <div className="relative">
                 <Input
                   id="password"
@@ -258,8 +254,8 @@ export function LoginPage() {
           </button>
 
           <p className="mt-8 text-xs leading-relaxed text-muted-foreground">
-            El acceso está restringido al personal autorizado. Si necesitas una cuenta,
-            comunícate con la Unidad de Tecnologías de la Información.
+            El acceso está restringido al personal autorizado. Si necesitas una cuenta, comunícate
+            con la Unidad de Tecnologías de la Información.
           </p>
         </div>
       </section>

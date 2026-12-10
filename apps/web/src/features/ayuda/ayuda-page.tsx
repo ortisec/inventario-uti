@@ -59,9 +59,16 @@ export function AyudaPage() {
         </CardHeader>
         <CardContent>
           <ul className="list-inside list-disc space-y-2 text-sm text-muted-foreground">
-            <li>Usa el código patrimonial impreso en el bien; si no existe, genera uno con la UTI.</li>
-            <li>Antes de dar de baja una computadora, verifica que sus componentes sigan siendo útiles.</li>
-            <li>Mantén actualizado el usuario asignado para saber quién es responsable del equipo.</li>
+            <li>
+              Usa el código patrimonial impreso en el bien; si no existe, genera uno con la UTI.
+            </li>
+            <li>
+              Antes de dar de baja una computadora, verifica que sus componentes sigan siendo
+              útiles.
+            </li>
+            <li>
+              Mantén actualizado el usuario asignado para saber quién es responsable del equipo.
+            </li>
             <li>Exporta el inventario al cierre de cada mes como respaldo de gestión.</li>
           </ul>
         </CardContent>

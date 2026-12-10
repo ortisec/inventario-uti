@@ -1,4 +1,5 @@
 # Manual de usuario
+
 ## Sistema de Inventario de Equipos Tecnológicos — MD Pueblo Nuevo
 
 Este manual está dirigido al personal de la UTI que registrará y consultará el inventario.
@@ -19,15 +20,15 @@ Las cuentas las crea la UTI; no existe registro público.
 
 El menú lateral tiene estas secciones:
 
-| Sección | Para qué sirve |
-|---------|----------------|
-| **Panel** | Ver totales, áreas con más equipos y alertas. |
-| **Inventario** | Buscar, filtrar, registrar y editar equipos. |
-| **Áreas** | Crear y mantener las áreas municipales. |
-| **Importar** | Cargar el inventario desde un Excel. |
-| **Etiquetas QR** | Imprimir etiquetas para los equipos. |
-| **Configuración** | Datos de la entidad y tipos de equipo. |
-| **Ayuda** | Esta guía resumida. |
+| Sección           | Para qué sirve                                |
+| ----------------- | --------------------------------------------- |
+| **Panel**         | Ver totales, áreas con más equipos y alertas. |
+| **Inventario**    | Buscar, filtrar, registrar y editar equipos.  |
+| **Áreas**         | Crear y mantener las áreas municipales.       |
+| **Importar**      | Cargar el inventario desde un Excel.          |
+| **Etiquetas QR**  | Imprimir etiquetas para los equipos.          |
+| **Configuración** | Datos de la entidad y tipos de equipo.        |
+| **Ayuda**         | Esta guía resumida.                           |
 
 ## 3. Registrar un área
 
@@ -102,7 +103,7 @@ Recomendaciones:
 
 - Usa exactamente los nombres de tipo y área de la hoja **Referencia**.
 - Las fechas van en formato `AAAA-MM-DD` (ejemplo: `2025-03-15`).
-- Si dejas estado o condición vacíos se usa *Operativo* y *Bueno*.
+- Si dejas estado o condición vacíos se usa _Operativo_ y _Bueno_.
 
 ## 9. Exportar reportes
 
@@ -127,7 +128,7 @@ sesión activa, así que el QR es de uso interno.
 ## 11. Configuración
 
 - **Datos de la entidad**: nombre y siglas que aparecen en reportes, y prefijo de códigos.
-- **Tipos de equipo**: agrega tipos nuevos (por ejemplo, *Plotter*), marca si son computadora
+- **Tipos de equipo**: agrega tipos nuevos (por ejemplo, _Plotter_), marca si son computadora
   o componente y desactiva los que ya no uses.
 
 Los cambios de configuración se reflejan en los formularios y las etiquetas nuevas.

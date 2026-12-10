@@ -117,9 +117,7 @@ export function AppLayout() {
   if (cargando) return <PantallaCarga mensaje="Verificando sesión…" />
 
   if (!session) {
-    return (
-      <Navigate to="/login" replace state={{ desde: location.pathname + location.search }} />
-    )
+    return <Navigate to="/login" replace state={{ desde: location.pathname + location.search }} />
   }
 
   return (

@@ -34,12 +34,7 @@ import { mensajeError } from '@/lib/utils'
 import { useDebouncedValue } from '@/lib/use-debounced-value'
 import { obtenerConfiguracion } from '@/features/configuracion/api'
 import { ExportarDialog } from './exportar-dialog'
-import {
-  listarAreasActivas,
-  listarEquipos,
-  listarTiposEquipo,
-  type JerarquiaFiltro,
-} from './api'
+import { listarAreasActivas, listarEquipos, listarTiposEquipo, type JerarquiaFiltro } from './api'
 
 function numeroParam(valor: string | null): number | null {
   if (!valor) return null
@@ -426,9 +421,7 @@ export function EquiposPage() {
         }}
         total={data?.total ?? 0}
         resumen={resumenFiltros}
-        entidad={
-          configuracion?.entidad_nombre ?? 'Municipalidad Distrital de Pueblo Nuevo'
-        }
+        entidad={configuracion?.entidad_nombre ?? 'Municipalidad Distrital de Pueblo Nuevo'}
       />
     </div>
   )

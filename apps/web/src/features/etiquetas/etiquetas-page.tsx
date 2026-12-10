@@ -32,9 +32,7 @@ export function EtiquetasPage() {
   const [areaId, setAreaId] = useState<number | null>(null)
   const [busqueda, setBusqueda] = useState('')
   const termino = useDebouncedValue(busqueda, 350)
-  const [seleccionados, setSeleccionados] = useState<Map<number, EquipoInventario>>(
-    () => new Map(),
-  )
+  const [seleccionados, setSeleccionados] = useState<Map<number, EquipoInventario>>(() => new Map())
   const [generando, setGenerando] = useState(false)
 
   const { data: areas } = useQuery({ queryKey: ['areas-activas'], queryFn: listarAreasActivas })
@@ -55,7 +53,13 @@ export function EtiquetasPage() {
     [termino, areaId],
   )
 
-  const { data: equipos, isLoading, isError, error, refetch } = useQuery({
+  const {
+    data: equipos,
+    isLoading,
+    isError,
+    error,
+    refetch,
+  } = useQuery({
     queryKey: ['equipos-etiquetas', filtros],
     queryFn: () => listarTodosLosEquipos(filtros, LIMITE),
   })

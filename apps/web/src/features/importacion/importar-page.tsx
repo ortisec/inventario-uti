@@ -241,7 +241,9 @@ export function ImportarPage() {
                 {analizando ? <Spinner className="size-5" /> : <FileUp className="size-5" />}
               </span>
               <span className="text-sm font-medium">
-                {analizando ? 'Leyendo archivo…' : 'Arrastra el Excel aquí o haz clic para elegirlo'}
+                {analizando
+                  ? 'Leyendo archivo…'
+                  : 'Arrastra el Excel aquí o haz clic para elegirlo'}
               </span>
               <span className="text-xs text-muted-foreground">
                 Formato .xlsx o .xlsm · máximo 5 MB

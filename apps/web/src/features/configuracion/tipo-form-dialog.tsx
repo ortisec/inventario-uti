@@ -84,10 +84,7 @@ export function TipoFormDialog({ abierto, onCambiar, tipo }: TipoFormDialogProps
           </DialogDescription>
         </DialogHeader>
 
-        <form
-          className="space-y-4"
-          onSubmit={handleSubmit((payload) => mutacion.mutate(payload))}
-        >
+        <form className="space-y-4" onSubmit={handleSubmit((payload) => mutacion.mutate(payload))}>
           <FormField label="Nombre" htmlFor="tipo-nombre" requerido error={errors.nombre?.message}>
             <Input
               id="tipo-nombre"

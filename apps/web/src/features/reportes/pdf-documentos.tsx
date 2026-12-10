@@ -101,11 +101,7 @@ export function DocumentoInventario({
   generadoEn: string
 }) {
   return (
-    <Document
-      title="Inventario de equipos tecnológicos"
-      author={entidad}
-      subject="Inventario UTI"
-    >
+    <Document title="Inventario de equipos tecnológicos" author={entidad} subject="Inventario UTI">
       <Page size="A4" orientation="landscape" style={estilos.pagina}>
         <View style={estilos.encabezado}>
           <Text style={estilos.entidad}>{entidad}</Text>
