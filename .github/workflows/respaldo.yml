@@ -1,0 +1,35 @@
+name: Respaldo semanal
+
+on:
+  schedule:
+    # Lunes a las 06:00 UTC (01:00 en Perú)
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+jobs:
+  respaldo:
+    name: pg_dump de Supabase
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verificar configuración
+        run: |
+          if [ -z "${{ secrets.SUPABASE_DB_URL }}" ]; then
+            echo "::error::Configura el secreto SUPABASE_DB_URL con la cadena del Session pooler."
+            exit 1
+          fi
+
+      - name: Generar respaldo
+        run: |
+          pg_dump "${{ secrets.SUPABASE_DB_URL }}" \
+            --no-owner \
+            --no-privileges \
+            --format=plain \
+            --file=respaldo-inventario-uti.sql
+          ls -lh respaldo-inventario-uti.sql
+
+      - name: Publicar artefacto
+        uses: actions/upload-artifact@v4
+        with:
+          name: respaldo-${{ github.run_number }}
+          path: respaldo-inventario-uti.sql
+          retention-days: 30
