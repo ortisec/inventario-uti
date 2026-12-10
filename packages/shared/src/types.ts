@@ -85,3 +85,27 @@ export interface ResultadoImportacion {
   omitidos: number
   errores: { fila: number; mensaje: string }[]
 }
+
+export interface ResumenGeneral {
+  computadoras: number
+  componentes: number
+  total_equipos: number
+  operativos: number
+  en_mantenimiento: number
+  observados: number
+  en_almacen: number
+  bajas: number
+  sin_area: number
+}
+
+export interface ResumenTipo {
+  tipo_id: number
+  tipo_nombre: string
+  es_componente: boolean
+  total: number
+}
+
+export interface ResumenEstado {
+  estado: EstadoEquipo
+  total: number
+}
