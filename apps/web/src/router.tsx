@@ -1,10 +1,12 @@
 import { createBrowserRouter } from 'react-router'
 import { AppLayout } from '@/components/app-layout'
+import { PantallaCarga } from '@/components/ui/feedback'
 import { NoEncontradoPage } from '@/features/no-encontrado-page'
 
 export const router = createBrowserRouter([
   {
     path: '/login',
+    HydrateFallback: PantallaCarga,
     lazy: async () => {
       const { LoginPage } = await import('@/features/auth/login-page')
       return { Component: LoginPage }
@@ -13,6 +15,7 @@ export const router = createBrowserRouter([
   {
     path: '/',
     Component: AppLayout,
+    HydrateFallback: PantallaCarga,
     children: [
       {
         index: true,

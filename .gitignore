@@ -23,3 +23,9 @@ Thumbs.db
 *.log
 npm-debug.log*
 pnpm-debug.log*
+
+# Pruebas end-to-end
+playwright-report/
+test-results/
+blob-report/
+.playwright/
