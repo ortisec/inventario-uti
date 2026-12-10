@@ -7,6 +7,8 @@ import {
   LayoutDashboard,
   LogOut,
   Menu,
+  QrCode,
+  Upload,
   X,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -18,6 +20,8 @@ const NAVEGACION = [
   { a: '/', etiqueta: 'Panel', icono: LayoutDashboard, exacto: true },
   { a: '/equipos', etiqueta: 'Inventario', icono: Boxes },
   { a: '/areas', etiqueta: 'Áreas', icono: Building2 },
+  { a: '/importar', etiqueta: 'Importar', icono: Upload },
+  { a: '/etiquetas', etiqueta: 'Etiquetas QR', icono: QrCode },
 ] as const
 
 const NAVEGACION_SECUNDARIA = [{ a: '/ayuda', etiqueta: 'Ayuda', icono: HelpCircle }] as const

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
-import { PackageSearch, Pencil, Plus, Search, SlidersHorizontal, X } from 'lucide-react'
+import { Download, PackageSearch, Pencil, Plus, Search, SlidersHorizontal, X } from 'lucide-react'
 import { Link, useSearchParams } from 'react-router'
 import {
   CONDICIONES_EQUIPO,
@@ -32,6 +32,8 @@ import {
 } from '@/components/ui/table'
 import { mensajeError } from '@/lib/utils'
 import { useDebouncedValue } from '@/lib/use-debounced-value'
+import { obtenerConfiguracion } from '@/features/configuracion/api'
+import { ExportarDialog } from './exportar-dialog'
 import {
   listarAreasActivas,
   listarEquipos,
@@ -54,6 +56,7 @@ const JERARQUIAS: { valor: JerarquiaFiltro; etiqueta: string }[] = [
 
 export function EquiposPage() {
   const [searchParams, setSearchParams] = useSearchParams()
+  const [exportarAbierto, setExportarAbierto] = useState(false)
   const qUrl = searchParams.get('q') ?? ''
   const [busqueda, setBusqueda] = useState(qUrl)
   const qDepurada = useDebouncedValue(busqueda, 350)
@@ -98,6 +101,10 @@ export function EquiposPage() {
 
   const { data: areas } = useQuery({ queryKey: ['areas-activas'], queryFn: listarAreasActivas })
   const { data: tipos } = useQuery({ queryKey: ['tipos-equipo'], queryFn: listarTiposEquipo })
+  const { data: configuracion } = useQuery({
+    queryKey: ['configuracion'],
+    queryFn: obtenerConfiguracion,
+  })
 
   function cambiarFiltro(clave: string, valor: string) {
     const params = new URLSearchParams(searchParams)
@@ -116,18 +123,34 @@ export function EquiposPage() {
     qUrl || areaId || tipoId || estado || condicion || jerarquia !== 'todos',
   )
 
+  const resumenFiltros = [
+    'Inventario completo',
+    areaId ? `Área: ${areas?.find((area) => area.id === areaId)?.nombre ?? areaId}` : null,
+    tipoId ? `Tipo: ${tipos?.find((tipo) => tipo.id === tipoId)?.nombre ?? tipoId}` : null,
+    estado ? `Estado: ${ESTADO_LABELS[estado]}` : null,
+    qUrl ? `Búsqueda: "${qUrl}"` : null,
+  ]
+    .filter(Boolean)
+    .join(' · ')
+
   return (
     <div>
       <PageHeader
         titulo="Inventario de equipos"
         descripcion="Busca, filtra y administra los equipos tecnológicos registrados."
         acciones={
-          <Button asChild>
-            <Link to="/equipos/nuevo">
-              <Plus />
-              Nuevo equipo
-            </Link>
-          </Button>
+          <>
+            <Button variant="outline" onClick={() => setExportarAbierto(true)}>
+              <Download />
+              Exportar
+            </Button>
+            <Button asChild>
+              <Link to="/equipos/nuevo">
+                <Plus />
+                Nuevo equipo
+              </Link>
+            </Button>
+          </>
         }
       />
 
@@ -389,6 +412,24 @@ export function EquiposPage() {
           )}
         </div>
       )}
+
+      <ExportarDialog
+        abierto={exportarAbierto}
+        onCambiar={setExportarAbierto}
+        filtros={{
+          q: qUrl,
+          areaId,
+          tipoId,
+          estado,
+          condicion,
+          jerarquia,
+        }}
+        total={data?.total ?? 0}
+        resumen={resumenFiltros}
+        entidad={
+          configuracion?.entidad_nombre ?? 'Municipalidad Distrital de Pueblo Nuevo'
+        }
+      />
     </div>
   )
 }

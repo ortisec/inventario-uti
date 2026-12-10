@@ -83,7 +83,7 @@ export interface ResultadoImportacion {
   creados: number
   actualizados: number
   omitidos: number
-  errores: { fila: number; mensaje: string }[]
+  total: number
 }
 
 export interface ResumenGeneral {

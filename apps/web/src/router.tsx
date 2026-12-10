@@ -64,6 +64,20 @@ export const router = createBrowserRouter([
         },
       },
       {
+        path: 'importar',
+        lazy: async () => {
+          const { ImportarPage } = await import('@/features/importacion/importar-page')
+          return { Component: ImportarPage }
+        },
+      },
+      {
+        path: 'etiquetas',
+        lazy: async () => {
+          const { EtiquetasPage } = await import('@/features/etiquetas/etiquetas-page')
+          return { Component: EtiquetasPage }
+        },
+      },
+      {
         path: 'ayuda',
         lazy: async () => {
           const { AyudaPage } = await import('@/features/ayuda/ayuda-page')
