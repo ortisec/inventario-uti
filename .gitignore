@@ -29,3 +29,7 @@ playwright-report/
 test-results/
 blob-report/
 .playwright/
+
+# Archivos generados por la CLI de Supabase
+supabase/.branches/
+supabase/.temp/
