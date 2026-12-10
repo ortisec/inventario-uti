@@ -5,6 +5,15 @@ Sistema de inventario de equipos tecnológicos de la Municipalidad Distrital de 
 Monorepo con frontend React + TypeScript publicado en Vercel y backend Supabase
 (PostgreSQL + Auth + Storage). Toda la seguridad de datos se aplica con Row Level Security.
 
+## Funcionalidades
+
+- Autenticación con Supabase Auth; registro público deshabilitado y sesión protegida por RLS.
+- Inventario por áreas con indicadores agregados y alertas de equipos sin componentes.
+- Equipos completos: componentes asociados, reasignables y con herencia automática del área.
+- Importación desde Excel con validación por fila y carga transaccional.
+- Exportación a Excel, CSV y PDF, más etiquetas QR imprimibles.
+- Configuración de tipos de equipo y datos de la entidad.
+
 ## Estructura
 
 ```
