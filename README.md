@@ -61,16 +61,20 @@ Después del primer despliegue:
 | `pnpm typecheck` | Verificación de tipos en todos los paquetes |
 | `pnpm lint` | ESLint |
 | `pnpm format` | Prettier |
+| `pnpm test:e2e` | Pruebas de humo con Playwright (requiere navegadores instalados) |
 
 ## Despliegue en Vercel
 
-- Proyecto único con **Root Directory** `apps/web`.
-- Build Command: `cd ../.. && pnpm build --filter @uti/web`.
-- Variables de entorno en Production y Preview.
+- Importa el repositorio **sin** configurar *Root Directory*: `vercel.json` define el build
+  (`pnpm --filter @uti/web build`) y la carpeta de salida (`apps/web/dist`).
+- Variables de entorno en Production y Preview:
+  `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY`.
 - Cada rama genera una previsualización; `dev` es la rama de integración.
+- El detalle completo está en [docs/despliegue.md](docs/despliegue.md).
 
 ## Documentación
 
 - [Requerimientos](docs/requerimientos.md)
 - [Modelo de datos](docs/modelo-datos.md)
 - [Manual de usuario](docs/manual-usuario.md)
+- [Despliegue y operación](docs/despliegue.md)
