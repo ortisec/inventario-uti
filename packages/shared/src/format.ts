@@ -31,17 +31,3 @@ export function formatearFechaHora(valor: string | null | undefined): string {
   if (Number.isNaN(fecha.getTime())) return valor
   return fecha.toLocaleString('es-PE', { dateStyle: 'short', timeStyle: 'short' })
 }
-
-/** Genera el siguiente código patrimonial a partir de un prefijo y el último número usado. */
-export function siguienteCodigo(prefijo: string, codigos: (string | null)[]): string {
-  const patron = new RegExp(`^${prefijo.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}-(\\d+)$`, 'i')
-  let maximo = 0
-  for (const codigo of codigos) {
-    if (!codigo) continue
-    const coincidencia = patron.exec(codigo.trim())
-    if (!coincidencia) continue
-    const numero = Number(coincidencia[1])
-    if (Number.isFinite(numero) && numero > maximo) maximo = numero
-  }
-  return `${prefijo}-${String(maximo + 1).padStart(4, '0')}`
-}

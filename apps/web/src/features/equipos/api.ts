@@ -8,7 +8,6 @@ import type {
   ResultadoImportacion,
   TipoEquipo,
 } from '@uti/shared'
-import { siguienteCodigo } from '@uti/shared'
 import { supabase } from '@/lib/supabase'
 
 export type JerarquiaFiltro = 'todos' | 'principales' | 'componentes' | 'sueltos'
@@ -183,18 +182,14 @@ export async function actualizarEquipo(
   return data as Equipo
 }
 
-/** Siguiente código correlativo según el prefijo configurado (orden lexicográfico). */
+/** Siguiente código correlativo según el prefijo configurado (calculado en la base). */
 export async function siguienteCodigoPatrimonial(prefijo: string): Promise<string> {
-  const { data, error } = await supabase
-    .from('equipos')
-    .select('codigo_patrimonial')
-    .ilike('codigo_patrimonial', `${prefijo}-%`)
-    .order('codigo_patrimonial', { ascending: false })
-    .limit(1)
-    .maybeSingle()
+  const { data, error } = await supabase.rpc('siguiente_codigo_patrimonial', {
+    p_prefijo: prefijo,
+  })
 
   if (error) throw error
-  return siguienteCodigo(prefijo, [data?.codigo_patrimonial ?? null])
+  return data as string
 }
 
 /** Obtiene todos los registros que coinciden con los filtros, sin paginar en pantalla. */
